@@ -432,7 +432,7 @@ function EditProduct() {
             <option value="bakery">Línea Bakery</option>
             <option value="wax-melts">Wax Melts</option>
             <option value="candle-box">Candle Box</option>
-            <option value="christmas">Colección navideña</option>
+            <option value="christmas">Colección de verano</option>
           </select>
 
           <section className="admin-ready-stock-section">

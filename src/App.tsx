@@ -9,8 +9,10 @@ import CartDrawer from "./components/CartDrawer";
 import CatalogFilters from "./components/CatalogFilters";
 
 import logo from "./assets/logo.webp";
-import heroNavidadDesktop from "./assets/hero-navidad-desktop.webp";
-import heroNavidadMobile from "./assets/hero-navidad-mobile.webp";
+import heroSummerDesktop from "./assets/hero-summer-desktop.webp";
+import heroSummerCompact from "./assets/hero-summer-compact.webp";
+import heroSummerMobile from "./assets/hero-summer-mobile.webp";
+import SummerSun from "./components/SummerSun";
 import cursoVelas from "./assets/cursoVelas.png";
 
 import {
@@ -30,7 +32,9 @@ import {
   Monitor,
   Users,
   Gift,
-  MessageCircle
+  MessageCircle,
+  ShoppingBag,
+  ArrowRight
 } from "lucide-react";
 
 import aromaFrutales from "./assets/aromaFrutales.webp";
@@ -67,7 +71,7 @@ import VelaRusticaCorazon2 from "./assets/VelaRusticaCorazon2.png";
 import VelaRusticaCorazon3 from "./assets/VelaRusticaCorazon3.png";
 
 import "./index.css";
-import "./ChristmasHero.css";
+import "./SummerHero.css";
 
 type CatalogCategory = NonNullable<Product["category"]>;
 
@@ -127,9 +131,31 @@ function App() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isHeroVisible, setIsHeroVisible] = useState(true);
 
   const [activeCatalogCategory, setActiveCatalogCategory] =
     useState<CatalogCategory>("classic");
+
+  useEffect(() => {
+    const hero = document.getElementById("inicio");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setIsHeroVisible(entry.isIntersecting), { rootMargin: "-80px 0px 0px 0px" });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const selectSeason = () => {
+      const seasonalHashes = ["#coleccion-verano", "#verano", "#christmas", "#navidad", "#coleccion-navidena", "#coleccion-navide%C3%B1a"];
+      if (seasonalHashes.includes(window.location.hash)) {
+        setActiveCatalogCategory("christmas");
+        requestAnimationFrame(() => document.getElementById("catalogo")?.scrollIntoView({ block: "start" }));
+      }
+    };
+    selectSeason();
+    window.addEventListener("hashchange", selectSeason);
+    return () => window.removeEventListener("hashchange", selectSeason);
+  }, []);
 
   const [selectedAromaCategory, setSelectedAromaCategory] = useState<{
     title: string;
@@ -215,7 +241,7 @@ function App() {
     setIsCartOpen(true);
   };
 
-  const openChristmasCollection = () => {
+  const openSummerCollection = () => {
     setActiveCatalogCategory("christmas");
 
     window.requestAnimationFrame(() => {
@@ -242,17 +268,22 @@ function App() {
 
   return (
     <main className="app">
-      <nav className="navbar">
+      <nav className={`navbar summer-navbar ${isHeroVisible ? "summer-navbar--hero" : ""}`}>
         <a
           href="#inicio"
           className="brand-logo"
           onClick={() => setIsMobileMenuOpen(false)}
         >
-          <img
-            src={logo}
-            alt="Harmonia Aromas"
-            className="brand-logo-img"
-          />
+          <span className="summer-brand-mark" aria-hidden="true">
+            <svg width="0" height="0" className="summer-brand-filter" focusable="false" aria-hidden="true">
+              <defs>
+                <filter id="summer-logo-cutout" colorInterpolationFilters="sRGB">
+                  <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.45 -1.5 -0.15 0 1.8" />
+                </filter>
+              </defs>
+            </svg>
+            <img src={logo} alt="" width="1080" height="1050" />
+          </span>
 
           <div className="brand-logo-text">
             <span>HARMONIA</span>
@@ -264,7 +295,9 @@ function App() {
           type="button"
           className="mobile-menu-button"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Abrir menú"
+          aria-label={isMobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="public-navigation"
         >
           <span></span>
           <span></span>
@@ -272,6 +305,7 @@ function App() {
         </button>
 
         <div
+          id="public-navigation"
           className={`nav-links ${
             isMobileMenuOpen ? "nav-links-open" : ""
           }`}
@@ -331,78 +365,43 @@ function App() {
         <button
           type="button"
           className="navbar-whatsapp"
+          aria-label="Carrito"
           onClick={openCart}
         >
-          Carrito
+          <ShoppingBag className="summer-nav-bag" aria-hidden="true" size={22} />
+          <span>Carrito</span>
         </button>
       </nav>
 
-      <section id="inicio" className="christmas-hero">
-        <picture className="christmas-hero__media">
-          <source
-            media="(max-width: 768px)"
-            srcSet={heroNavidadMobile}
-          />
-
+      <section id="inicio" className="summer-hero">
+        <picture className="summer-hero__media">
+          <source media="(max-width: 768px)" srcSet={heroSummerMobile} />
           <img
-            src={heroNavidadDesktop}
-            alt="Colección navideña de velas artesanales de Harmonia Aromas"
+            src={heroSummerDesktop}
+            srcSet={`${heroSummerCompact} 1100w, ${heroSummerDesktop} 1672w`}
+            sizes="100vw"
+            alt="Vela de verano junto a una piscina, con mandarinas y flores"
+            width={1672}
+            height={941}
             loading="eager"
             fetchPriority="high"
             decoding="async"
           />
         </picture>
-
-        <div className="christmas-hero__overlay"></div>
-
-        <div className="christmas-hero__content">
-          <div className="christmas-hero__eyebrow">
-            <span
-              className="christmas-hero__tree"
-              aria-hidden="true"
-            ></span>
-            <p>Edición especial</p>
+        <div className="summer-hero__overlay" aria-hidden="true" />
+        <div className="summer-hero__content">
+          <div className="summer-hero__eyebrow">
+            <SummerSun />
+            <p>Edición de verano</p>
           </div>
-
-          <h1>
-            Colección
-            <br />
-            Navideña
-          </h1>
-
-          <div
-            className="christmas-hero__ornament"
-            aria-hidden="true"
-          >
-            <span></span>
-            <b>⋈</b>
-            <span></span>
-          </div>
-
-          <p className="christmas-hero__description">
-            Aromas y regalos para llenar
-            <br />
-            tu hogar de calidez.
-          </p>
-
-          <div className="christmas-hero__actions">
-            <button
-              type="button"
-              className="christmas-hero__button christmas-hero__button--primary"
-              onClick={openChristmasCollection}
-            >
-              Ver colección
-              <span aria-hidden="true">›</span>
+          <h1>Colección<br />de <em>verano</em></h1>
+          <p className="summer-hero__description">Aromas frescos para disfrutar cada momento.</p>
+          <div className="summer-hero__actions">
+            <button type="button" className="summer-hero__button" onClick={openSummerCollection}>
+              Descubrir colección
+              <span className="summer-hero__arrow"><ArrowRight size={19} strokeWidth={1.5} aria-hidden="true" /></span>
             </button>
-
-            <button
-              type="button"
-              className="christmas-hero__button christmas-hero__button--secondary"
-              onClick={openChristmasCollection}
-            >
-              Comprar ahora
-              <span aria-hidden="true">›</span>
-            </button>
+            <a className="summer-hero__secondary" href="#aromas">Explorar aromas <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" /></a>
           </div>
         </div>
       </section>
@@ -525,7 +524,7 @@ function App() {
           {filteredProducts.length === 0 ? (
             <p className="catalog-empty-message">
               {activeCatalogCategory === "christmas"
-                ? "Próximamente vas a encontrar nuestra colección navideña acá."
+                ? "Próximamente vas a encontrar nuestra colección de verano acá."
                 : "Todavía no hay productos cargados en esta línea."}
             </p>
           ) : (

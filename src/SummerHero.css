@@ -1,0 +1,120 @@
+/* The sticky public navbar overlays the hero without changing document flow. */
+.app { --summer-nav-height: 88px; }
+.app .summer-navbar {
+  height: var(--summer-nav-height);
+  min-height: var(--summer-nav-height);
+  padding: 12px clamp(24px, 6.5vw, 120px);
+  margin-bottom: calc(-1 * var(--summer-nav-height));
+  flex-wrap: nowrap;
+  gap: clamp(12px, 2vw, 32px);
+}
+.app .summer-navbar--hero {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.summer-navbar--hero .brand-logo-text span,
+.summer-navbar--hero .brand-logo-text small,
+.summer-navbar--hero .nav-links a { color: #fffaf4; }
+.summer-navbar--hero .nav-links a:hover { color: #f7d48a; }
+.summer-navbar--hero .nav-links a::after { background: #f7d48a; }
+.summer-navbar--hero .mobile-menu-button span { background: #fffaf4; }
+.summer-navbar .brand-logo { flex-shrink: 0; }
+.summer-brand-mark {
+  position: relative;
+  width: 55px;
+  height: 61px;
+  flex: 0 0 55px;
+  overflow: hidden;
+}
+.summer-brand-mark img {
+  position: absolute;
+  width: 174px;
+  height: auto;
+  max-width: none;
+  left: -59px;
+  top: -26px;
+}
+.summer-brand-filter { position: absolute; }
+.summer-brand-mark img { filter: url(#summer-logo-cutout) brightness(0); }
+.summer-navbar--hero .summer-brand-mark img { filter: url(#summer-logo-cutout); }
+.summer-nav-bag { display: none; }
+.summer-navbar .navbar-whatsapp { border: none; flex-shrink: 0; }
+.summer-hero {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: max(640px, 100svh);
+  padding: calc(var(--summer-nav-height) + 50px) 6.5% 64px;
+  overflow: hidden;
+  color: #fffaf4;
+  background: #173438;
+}
+.summer-hero__media,.summer-hero__overlay { position: absolute; inset: 0; }
+.summer-hero__media { z-index: -2; }
+.summer-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.summer-hero__overlay { z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(25,20,18,.65), rgba(25,20,18,.34) 34%, transparent 62%), linear-gradient(180deg,rgba(10,19,21,.38),transparent 24%); }
+.summer-hero__content { position: relative; width: min(100%, 560px); }
+.summer-hero__eyebrow { display: flex; align-items: center; gap: 16px; color: #f4d18a; margin-bottom: 22px; }
+.summer-hero__eyebrow svg { width: 48px; flex: 0 0 48px; }
+.summer-hero__eyebrow p { font-weight: 700; font-size: clamp(.72rem, 1.05vw, 1.02rem); letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; }
+.summer-hero__eyebrow::after { content:""; height:1px; width:clamp(28px,4vw,65px); background:currentColor; }
+.summer-hero h1 { margin: 0; font-weight: 400; font-size: clamp(3.65rem, 6.5vw, 7.1rem); line-height: .96; letter-spacing: -.044em; color: inherit; }
+.summer-hero h1 em { font-weight: inherit; }
+.summer-hero__description { max-width: 400px; font-size: clamp(1.12rem,1.6vw,1.65rem); line-height: 1.28; margin: 32px 0 28px; }
+.summer-hero__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.summer-hero__button { display: inline-flex; gap: 20px; align-items: center; justify-content: center; border: 2px solid #f2cd83; border-radius: 100px; color: #fffaf4; background: rgba(15,28,26,.15); padding: 12px 20px 12px 25px; font-size: clamp(1.12rem,1.45vw,1.4rem); line-height: 1.15; text-align:center; transition: background .2s; }
+.summer-hero__button:hover { background: rgba(242,205,131,.16); }
+.summer-hero__arrow { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #f2cd83; color: #f2cd83; border-radius: 50%; flex-shrink: 0; }
+.summer-hero__secondary { display: inline-flex; align-items: center; gap: 8px; color: #fffaf4; text-underline-offset: 6px; font-size: 1.05rem; }
+.summer-hero__secondary:hover { color: #f2cd83; }
+.summer-hero :focus-visible, .summer-navbar :focus-visible { outline: 2px solid #f2cd83; outline-offset: 4px; }
+#catalogo, #aromas, #destacados, #refill, #contacto { scroll-margin-top: var(--summer-nav-height); }
+@media(max-width: 1120px) {
+  .app .summer-navbar { padding-inline: 4%; gap: 18px; }
+  .summer-navbar .nav-links { gap: 18px; }
+  .summer-navbar .brand-logo-text span { font-size: 1.3rem; letter-spacing: 2.5px; }
+  .summer-navbar .brand-logo-text small { letter-spacing: 5px; }
+}
+@media(min-width:769px) and (max-width:960px) {
+  .summer-navbar .nav-links { order: initial; width: auto; flex-wrap: nowrap; gap: 12px; }
+  .summer-navbar .nav-links a { font-size: .8rem; }
+  .summer-navbar .brand-logo-text span { font-size: 1.05rem; }
+  .summer-navbar .navbar-whatsapp { padding: 10px 14px; }
+}
+@media(max-width: 768px) {
+  .app { --summer-nav-height: 72px; }
+  .app .summer-navbar { padding: 8px 5%; gap: 12px; }
+  .summer-navbar .brand-logo { margin-right: auto; gap: 7px; }
+  .summer-navbar .brand-logo-text span { font-size: clamp(.86rem,4.5vw,1.3rem); letter-spacing: 2px; }
+  .summer-navbar .brand-logo-text small { font-size: .57rem; letter-spacing: 4px; margin-top: 5px; }
+  .summer-brand-mark { width: 35px; height: 40px; flex-basis: 35px; }
+  .summer-brand-mark img { width: 112px; left: -38px; top: -17px; }
+  .summer-navbar .mobile-menu-button { width: 34px; flex-shrink: 0; align-items: center; }
+  .summer-navbar .navbar-whatsapp { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; }
+  .summer-navbar .navbar-whatsapp span { display: none; }
+  .summer-nav-bag { display: block; }
+  .summer-navbar .nav-links { top: var(--summer-nav-height); background: #fffaf4; }
+  .summer-navbar--hero .nav-links a { color: #2f2a22; }
+  .summer-hero { align-items: flex-start; justify-content: center; min-height: max(740px, 175vw, 100svh); padding: calc(var(--summer-nav-height) + 20px) 5% 44vw; text-align: center; }
+  .summer-hero__media img { object-position: center bottom; }
+  .summer-hero__overlay { background: linear-gradient(180deg,rgba(8,26,29,.54) 0%,rgba(8,28,35,.25) 39%,transparent 67%); }
+  .summer-hero__content { width: min(100%, 460px); }
+  .summer-hero__eyebrow { flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin-bottom: 16px; }
+  .summer-hero__eyebrow svg { width: 100%; flex-basis: 100%; height: 30px; }
+  .summer-hero__eyebrow p { font-size: clamp(.63rem,2.55vw,.9rem); letter-spacing: .17em; }
+  .summer-hero__eyebrow::before, .summer-hero__eyebrow::after { content: ""; width: 27px; height: 1px; background: currentColor; }
+  .summer-hero__eyebrow::before { order: 0; }
+  .summer-hero__eyebrow svg { order: -1; }
+  .summer-hero h1 { font-size: clamp(2.8rem,15.8vw,5.4rem); line-height: .98; }
+  .summer-hero__description { max-width: 290px; margin: 15px auto 20px; font-size: clamp(1.04rem,4.5vw,1.5rem); }
+  .summer-hero__actions { flex-direction: column; gap: 12px; }
+  .summer-hero__button { font-size: clamp(1rem,4.9vw,1.4rem); padding: 9px 15px 9px 19px; gap: 13px; width: 75%; min-width: 220px; max-width:100%; }
+  .summer-hero__arrow { width: 30px; height: 30px; }
+  .summer-hero__secondary { font-size: .95rem; }
+}
+@media(max-width: 360px) { .summer-hero { padding-top: calc(var(--summer-nav-height) + 10px); } .summer-hero__eyebrow { margin-bottom: 10px; } .summer-hero__description { margin: 12px auto 16px; } }
+@media(prefers-reduced-motion: reduce) { .summer-hero__button { transition: none; } }
